@@ -18,6 +18,58 @@ import java.time.LocalDateTime;
  *   - updatedAt  (LocalDateTime)  → when it was last updated
  */
 public class Topic {
+    private int id;
+    private String name;
+    private LocalDateTime creationAt;
+    private LocalDateTime updateAt;
+
+    public Topic(String name, int id) {
+        this.name = name;
+        this.id = id;
+        LocalDateTime now = LocalDateTime.now();
+        this.creationAt = now;
+        this.updateAt = now;
+
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+        String createdAt = "";
+        return "[" + id + "] " + name + " (Created: " + createdAt + ")";
+    }
+
+
+
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+
+    }
+    public String getName(){
+        return name;
+    }
+    public void setName(String name){
+        this.name = name;
+        this.updateAt = LocalDateTime.now();
+    }
+    public LocalDateTime getCreationAt(){
+        return creationAt;
+    }
+
+    public void setCreationAt(LocalDateTime creationAt){
+        this.creationAt = creationAt;
+    }
+
+    public LocalDateTime getUpdateAt(){
+        return updateAt;
+    }
+
+    public void setUpdateAt(LocalDateTime updateAt){
+        this.updateAt = updateAt;
+    }
 
     // ============================================================
     // TODO 1: Declare the fields (+10 XP each = 40 XP)

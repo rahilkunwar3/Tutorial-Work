@@ -36,9 +36,10 @@ public class TopicService {
     //   return topic;
     // ============================================================
     public Topic addTopic(String name) {
-        // Write your code here
-
-        return null; // ← Replace this
+        Topic topic = new Topic(name, nextId);
+        topics.add(topic);
+        nextId++;
+        return topic;
     }
 
     // ============================================================
@@ -50,9 +51,9 @@ public class TopicService {
     // Hint: return topics;
     // ============================================================
     public List<Topic> getAllTopics() {
-        // Write your code here
-
-        return null; // ← Replace this
+        TopicService topicService = new TopicService();
+        topics.addAll(topicService.getAllTopics());
+        return topics; // ← Replace this
     }
 
     // ============================================================
@@ -64,8 +65,7 @@ public class TopicService {
     // Hint: return topics.size();
     // ============================================================
     public int getTopicCount() {
-        // Write your code here
 
-        return 0; // ← Replace this
+        return topics.size();
     }
 }
